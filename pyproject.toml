@@ -16,8 +16,14 @@ dependencies = [
 readme = "README.md"
 requires-python = ">=3.10"
 
+[project.scripts]
+kube-cleaner = "kube_cleaner.main:main"
+
 [tool.setuptools.packages.find]
 include = ["kube_cleaner*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kube_cleaner"]

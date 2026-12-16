@@ -1,5 +1,7 @@
 # kube-cleaner
 
+[English](README.md) · [Українська](README.uk.md)
+
 > Automated **Kubernetes cluster housekeeping daemon** for reaping evicted pods, completed/failed jobs, and stale resources in **Python**.
 
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python)](https://python.org)
