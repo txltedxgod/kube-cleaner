@@ -3,11 +3,10 @@ from types import SimpleNamespace
 
 import pytest
 from click.testing import CliRunner
-from kubernetes.client.exceptions import ApiException
-
 from kube_cleaner import main as main_mod
 from kube_cleaner.notifier import send_webhook_report
 from kube_cleaner.reaper import KubeReaper
+from kubernetes.client.exceptions import ApiException
 
 
 def _pod(name, namespace='default', phase='Running', reason=None, deleting=False, finished_ago=None):
