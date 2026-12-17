@@ -2,40 +2,58 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-> Automated **Kubernetes cluster housekeeping daemon** for reaping evicted pods, completed/failed jobs, and stale resources in **Python**.
+[![CI](https://github.com/txltedxgod/kube-cleaner/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/kube-cleaner/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
 
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python)](https://python.org)
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-Client-326CE5?style=flat-square&logo=kubernetes)](https://kubernetes.io)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)](https://docker.com)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+- **Evicted & Failed Pod Reaper:** Automatically removes pods stuck in `Evicted`, `CrashLoopBackOff` dead phases to keep nodes clean.
 
-`#kubernetes` `#k8s-cleaner` `#cronjob` `#devops` `#cloud-native` `#python` `#cluster-maintenance`
+## Highlights
+
+- **Focused Python codebase** — structured around `.ruff_cache/ (0.17.5, CACHEDIR.TAG)`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
 
 ---
 
-## Features
+## Architecture
 
-- **Evicted & Failed Pod Reaper:** Automatically removes pods stuck in `Evicted`, `CrashLoopBackOff` dead phases to keep nodes clean.
-- **Completed Batch Job Cleanup:** Prunes successfully completed K8s `BatchV1` jobs.
-- **Dry-Run Mode:** Test and audit what would be removed without deleting anything (`--dry-run`).
-- **Slack / Discord Notifications:** Dispatches cleanup summaries to team channels.
-- **In-Cluster CronJob Ready:** Deploy as a scheduled K8s CronJob with fine-grained RBAC.
+```mermaid
+flowchart LR
+    CLI[Client / HTTP] --> API[FastAPI / App Entrypoint]
+    API --> SVC[Core Logic & Storage]
+```
 
-## Quick Start
+## Project layout
 
-### Run Locally / CLI
+```text
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+Dockerfile
+deploy/ (cronjob.yaml, rbac.yaml)
+kube_cleaner/ (main.py, notifier.py, reaper.py)
+pyproject.toml
+requirements.txt
+tests/ (test_reaper.py)
+```
+
+## Quick start
 
 ```bash
-# Dry run across all namespaces
+pip install -r requirements.txt && pip install -e .
 python -m kube_cleaner.main --dry-run
-
-# Execute cleanup on specific namespace
-python -m kube_cleaner.main -n staging --webhook-url=https://hooks.slack.com/...
 ```
 
-### Deploy to Kubernetes
+### Docker
 
 ```bash
-kubectl apply -f deploy/rbac.yaml
-kubectl apply -f deploy/cronjob.yaml
+docker build -t kube-cleaner .
 ```
+
+## Testing
+
+```bash
+ruff check .
+pytest -v tests/
+```
+
+## License
+
+[MIT](LICENSE)
